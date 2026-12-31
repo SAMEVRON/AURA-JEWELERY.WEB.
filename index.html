@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Discover heirloom-worthy fine jewelry, thoughtfully crafted to make every moment luminous.">
+  <title>Aura Jewelries — Made to be treasured</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0a0a0a;
+      --surface: #121212;
+      --surface-raised: #181715;
+      --gold: #d4af37;
+      --gold-pale: #e8d99b;
+      --cream: #f3eee3;
+      --muted: #a7a29a;
+      --line: rgba(212, 175, 55, .2);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --page-width: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(var(--page-width), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      margin: 8px 0 0;
+      font: 500 clamp(38px, 5vw, 58px)/1 var(--serif);
+      letter-spacing: -.025em;
+    }
+    .section-intro { max-width: 470px; margin: 13px auto 0; color: var(--muted); }
+
+    .announcement {
+      padding: 8px 16px;
+      background: #17150f;
+      color: var(--gold-pale);
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(212, 175, 55, .15);
+      background: rgba(10, 10, 10, .94);
+      backdrop-filter: blur(16px);
+    }
+    .nav-row {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      color: var(--gold-pale);
+      font: 600 27px/.9 var(--serif);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .brand small {
+      margin-top: 7px;
+      color: var(--muted);
+      font: 600 8px/1 var(--sans);
+      letter-spacing: .25em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
+    .nav-links a {
+      color: #d2cec5;
+      font-size: 11px;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+    .bag-trigger {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 15px;
+      border: 1px solid rgba(212, 175, 55, .55);
+      background: transparent;
+      color: var(--gold-pale);
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .bag-trigger:hover { background: var(--gold); color: var(--ink); }
+    .bag-count {
+      display: inline-grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold-pale);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(710px, 78vh);
+      align-items: center;
+      overflow: hidden;
+      background: #15120e;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 8, 8, .92) 0%, rgba(8, 8, 8, .73) 36%, rgba(8, 8, 8, .08) 100%),
+        linear-gradient(0deg, rgba(8, 8, 8, .45), transparent 36%),
+        url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=2200&q=88") center 48%/cover;
+      content: "";
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 670px; padding-block: 90px; }
+    .hero-kicker { display: flex; align-items: center; gap: 13px; }
+    .hero-kicker::before { width: 35px; height: 1px; background: var(--gold); content: ""; }
+    .hero h1 {
+      max-width: 650px;
+      margin: 19px 0 18px;
+      color: #f6f0e5;
+      font: 500 clamp(62px, 9vw, 112px)/.83 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--gold-pale); font-weight: 400; }
+    .hero-copy { max-width: 410px; margin: 25px 0 32px; color: #d0cbc1; font-size: 14px; }
+    .button-gold {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 24px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #111;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .button-gold:hover { background: transparent; color: var(--gold-pale); }
+    .hero-note { display: block; margin-top: 18px; color: #c4bdaa; font-size: 10px; letter-spacing: .1em; }
+    .hero-note span { color: var(--gold); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: #10100e;
+    }
+    .trust-item {
+      display: flex;
+      min-height: 88px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+      border-right: 1px solid rgba(212, 175, 55, .13);
+    }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon { color: var(--gold); font: 26px/1 var(--serif); }
+    .trust-item strong { display: block; font: 600 14px/1.2 var(--serif); }
+    .trust-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: .06em; }
+
+    .collections { padding-block: 105px 95px; text-align: center; }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+      text-align: left;
+    }
+    .collection-card { position: relative; min-height: 345px; overflow: hidden; background: var(--surface); }
+    .collection-card img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.76);
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+    }
+    .collection-card:hover img { transform: scale(1.06); filter: brightness(.9); }
+    .collection-card::after {
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+      content: "";
+    }
+    .collection-label { position: absolute; z-index: 1; right: 22px; bottom: 22px; left: 22px; }
+    .collection-label h3 { margin: 0; font: 500 31px/1 var(--serif); }
+    .collection-label span { display: inline-block; margin-top: 9px; color: var(--gold-pale); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+
+    .products { padding-block: 91px 110px; background: #11110f; }
+    .products-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .products-head .section-heading { font-size: clamp(38px, 5vw, 54px); }
+    .text-link { color: var(--gold-pale); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .text-link span { color: var(--gold); font-size: 16px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 18px; margin-top: 39px; }
+    .product-card { min-width: 0; }
+    .product-photo { position: relative; overflow: hidden; aspect-ratio: 1 / 1.05; background: #1b1915; }
+    .product-photo img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1);
+    }
+    .product-card:hover .product-photo img { transform: scale(1.055); }
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 9px;
+      background: rgba(10, 10, 10, .8);
+      color: var(--gold-pale);
+      font-size: 8px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .product-info { display: grid; grid-template-columns: 1fr auto; gap: 5px 14px; padding: 15px 1px 0; }
+    .product-info h3 { margin: 0; font: 500 23px/1.05 var(--serif); }
+    .product-info p { grid-column: 1 / 2; margin: 0; color: var(--muted); font-size: 11px; }
+    .product-price { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--gold-pale); font-size: 13px; }
+    .add-button {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 42px;
+      margin-top: 10px;
+      border: 1px solid rgba(212, 175, 55, .55);
+      background: transparent;
+      color: var(--gold-pale);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .add-button:hover { background: var(--gold); color: var(--ink); }
+    .shipping-note { margin: 25px 0 0; color: var(--muted); text-align: center; font-size: 10px; letter-spacing: .04em; }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 570px;
+      background: #0d0d0c;
+    }
+    .story-image { min-height: 460px; background: url("https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1300&q=85") center/cover; }
+    .story-copy { display: flex; align-items: center; padding: 80px clamp(36px, 8vw, 120px); }
+    .story-copy-inner { max-width: 475px; }
+    .story-copy h2 { margin: 12px 0 20px; font: 500 clamp(43px, 5vw, 65px)/.95 var(--serif); }
+    .story-copy p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .story-copy .text-link { display: inline-flex; gap: 10px; align-items: center; margin-top: 10px; }
+
+    .newsletter { padding-block: 75px; border-top: 1px solid var(--line); text-align: center; }
+    .newsletter p { margin: 13px auto 24px; color: var(--muted); font-size: 12px; }
+    .newsletter-form { display: flex; max-width: 440px; margin: auto; border-bottom: 1px solid rgba(212, 175, 55, .55); }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 4px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--cream);
+      font: 12px var(--sans);
+    }
+    .newsletter-form button { padding: 0 4px 0 14px; border: 0; background: transparent; color: var(--gold); cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .form-message { min-height: 20px; margin-top: 12px; color: var(--gold-pale); font-size: 11px; }
+    .site-footer { padding: 38px 0 22px; border-top: 1px solid rgba(212, 175, 55, .14); background: #090909; }
+    .footer-top { display: flex; align-items: start; justify-content: space-between; gap: 30px; padding-bottom: 35px; }
+    .footer-brand p { max-width: 275px; margin: 15px 0 0; color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; gap: clamp(22px, 5vw, 62px); }
+    .footer-links h3 { margin: 0 0 12px; color: var(--gold-pale); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .footer-links a, .footer-links p { display: block; margin: 7px 0; color: var(--muted); font-size: 10px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(212, 175, 55, .12); color: #827d73; font-size: 9px; }
+    .footer-bottom a { color: #b4aa91; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 850px) {
+      .wrap { width: min(var(--page-width), calc(100% - 40px)); }
+      .menu-toggle { display: inline-grid; place-items: center; order: 3; }
+      .nav-row { gap: 14px; }
+      .brand { margin-right: auto; font-size: 24px; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(10, 10, 10, .98);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; }
+      .hero { min-height: 620px; }
+      .hero::before { background-position: 59% center; }
+      .collection-grid { grid-template-columns: repeat(2, 1fr); }
+      .collection-card { min-height: 320px; }
+      .story-copy { padding: 60px 38px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 36px); }
+      .announcement { font-size: 8px; }
+      .nav-row { min-height: 66px; gap: 9px; }
+      .brand { font-size: 22px; }
+      .brand small { font-size: 7px; }
+      .bag-trigger { min-height: 38px; gap: 7px; padding-inline: 9px; font-size: 8px; }
+      .menu-toggle { width: 38px; height: 38px; }
+      .hero { min-height: 590px; align-items: end; }
+      .hero::before {
+        background:
+          linear-gradient(0deg, rgba(8, 8, 8, .94) 0%, rgba(8, 8, 8, .64) 49%, rgba(8, 8, 8, .08) 100%),
+          url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85") 61% center/cover;
+      }
+      .hero-content { padding-block: 0 53px; }
+      .hero h1 { font-size: clamp(62px, 18vw, 86px); }
+      .hero-copy { max-width: 340px; margin-block: 20px 25px; font-size: 12px; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-item { min-height: 76px; justify-content: start; padding-left: 19px; }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(-n+2) { border-bottom: 1px solid rgba(212, 175, 55, .13); }
+      .trust-item strong { font-size: 13px; }
+      .collections { padding-block: 72px 65px; }
+      .collection-grid { gap: 10px; margin-top: 29px; }
+      .collection-card { min-height: 230px; }
+      .collection-label { right: 14px; bottom: 15px; left: 14px; }
+      .collection-label h3 { font-size: 25px; }
+      .collection-label span { font-size: 7px; }
+      .products { padding-block: 67px 75px; }
+      .products-head { align-items: start; flex-direction: column; gap: 14px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 25px 12px; margin-top: 27px; }
+      .product-info { gap: 5px 8px; padding-top: 11px; }
+      .product-info h3 { font-size: 20px; }
+      .product-info p { font-size: 9px; }
+      .product-price { font-size: 11px; }
+      .add-button { min-height: 39px; margin-top: 7px; font-size: 8px; }
+      .product-tag { top: 9px; left: 9px; padding: 5px 6px; font-size: 7px; }
+      .story { grid-template-columns: 1fr; }
+      .story-image { min-height: 330px; }
+      .story-copy { padding: 55px 25px 65px; }
+      .newsletter { padding-block: 62px; }
+      .footer-top { flex-direction: column; }
+      .footer-links { width: 100%; justify-content: space-between; gap: 12px; }
+      .footer-bottom { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <script>
+    window.SnipcartSettings = {
+        publicApiKey: 'ZGQ3ZDFmMTktZDhiMC00ZDg5LWEwZWUtYTZhNTA1YjhkZWM4NjM5MzQxMDU4Mzg1NjU1MTgx',
+        loadStrategy: 'on-user-interaction',
+    };
+
+    (()=>{var c,d;(d=(c=window.SnipcartSettings).version)!=null||(c.version="3.0");var s,S;(S=(s=window.SnipcartSettings).timeoutDuration)!=null||(s.timeoutDuration=2750);var l,p;(p=(l=window.SnipcartSettings).domain)!=null||(l.domain="cdn.snipcart.com");var w,u;(u=(w=window.SnipcartSettings).protocol)!=null||(w.protocol="https");var f=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",void 0,{numeric:!0,sensitivity:"base"})===-1,m=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=o;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();function r(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(m.forEach(t=>document.addEventListener(t,o)),setTimeout(o,window.SnipcartSettings.timeoutDuration)):o()}var a=!1;function o(){if(a)return;a=!0;let t=document.getElementsByTagName("head")[0],e=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),n=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);e||(e=document.createElement("div"),e.id="snipcart",e.setAttribute("hidden","true"),document.body.appendChild(e)),v(e),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,t.appendChild(i)),n||(n=document.createElement("link"),n.rel="stylesheet",n.type="text/css",n.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,t.prepend(n)),m.forEach(g=>document.removeEventListener(g,o))}function v(t){!f||(t.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(t.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(t.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(t.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(t.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})();
+  </script>
+</head>
+<body>
+  <div class="announcement">Complimentary insured shipping on orders over $150</div>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="Aura Jewelries home">Aura Jewelries<small>Made to be treasured</small></a>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+        <a href="#collections">Collections</a>
+        <a href="#bestsellers">Bestsellers</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <button class="bag-trigger snipcart-checkout" type="button" aria-label="Open shopping bag">
+        Bag <span class="bag-count snipcart-items-count" aria-live="polite">0</span>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <div class="hero-kicker eyebrow">The art of becoming</div>
+        <h1>Wear your<br><em>wonder.</em></h1>
+        <p class="hero-copy">Considered pieces, luminous by nature. Discover modern heirlooms designed to be part of your story, today and always.</p>
+        <a class="button-gold" href="#bestsellers">Explore the collection <span aria-hidden="true">↗</span></a>
+        <span class="hero-note"><span>✦</span> Thoughtfully made. Forever yours.</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Aura Jewelries promises">
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">✧</span><div><strong>Made to last</strong><small>Quality in every detail</small></div></div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong>Honest materials</strong><small>Thoughtfully sourced</small></div></div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">♧</span><div><strong>Gift-ready always</strong><small>Beautifully boxed</small></div></div>
+      <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span><div><strong>Here for you</strong><small>Personal care, always</small></div></div>
+    </section>
+
+    <section class="collections wrap" id="collections">
+      <div class="eyebrow">Find your signature</div>
+      <h2 class="section-heading">Collections to keep close</h2>
+      <p class="section-intro">A little something for every chapter, every celebration, and every version of you.</p>
+      <div class="collection-grid">
+        <a class="collection-card" href="#bestsellers" aria-label="Shop rings">
+          <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=82" alt="Gold ring with a luminous solitaire stone" loading="lazy">
+          <div class="collection-label"><h3>Rings</h3><span>Find your forever ↗</span></div>
+        </a>
+        <a class="collection-card" href="#bestsellers" aria-label="Shop necklaces">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=82" alt="Fine gold necklace with a delicate pendant" loading="lazy">
+          <div class="collection-label"><h3>Necklaces</h3><span>Layer on meaning ↗</span></div>
+        </a>
+        <a class="collection-card" href="#bestsellers" aria-label="Shop bracelets">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=82" alt="Sculptural gold bracelet" loading="lazy">
+          <div class="collection-label"><h3>Bracelets</h3><span>Made to move with you ↗</span></div>
+        </a>
+        <a class="collection-card" href="#bestsellers" aria-label="Shop earrings">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=82" alt="Pair of refined gold drop earrings" loading="lazy">
+          <div class="collection-label"><h3>Earrings</h3><span>A touch of light ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="products" id="bestsellers">
+      <div class="wrap">
+        <div class="products-head">
+          <div><div class="eyebrow">Loved for a reason</div><h2 class="section-heading">The Aura edit</h2></div>
+          <a class="text-link" href="#collections">Discover all pieces <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85" alt="Solstice gold vermeil solitaire ring" loading="lazy"><span class="product-tag">Bestseller</span></div>
+            <div class="product-info"><h3>Solstice Ring</h3><p>Gold vermeil · White sapphire</p><span class="product-price">$148.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="solstice-ring" data-item-name="Solstice Ring" data-item-price="148.00" data-item-url="/" data-item-description="A luminous white sapphire solitaire set in warm recycled gold vermeil." data-item-image="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="Luna fine gold pendant necklace" loading="lazy"><span class="product-tag">Everyday icon</span></div>
+            <div class="product-info"><h3>Luna Pendant</h3><p>14k gold fill · Adjustable chain</p><span class="product-price">$126.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="luna-pendant" data-item-name="Luna Pendant Necklace" data-item-price="126.00" data-item-url="/" data-item-description="A softly sculpted gold pendant on an adjustable fine chain." data-item-image="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" alt="Sculpted Sol cuff bracelet in gold" loading="lazy"><span class="product-tag">New</span></div>
+            <div class="product-info"><h3>Sol Cuff</h3><p>18k gold vermeil · Open design</p><span class="product-price">$172.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="sol-cuff" data-item-name="Sol Cuff Bracelet" data-item-price="172.00" data-item-url="/" data-item-description="An effortless sculptural cuff finished in rich 18k gold vermeil." data-item-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85" alt="Petite gold hoop earrings with delicate detailing" loading="lazy"><span class="product-tag">A little light</span></div>
+            <div class="product-info"><h3>Petite Halo Hoops</h3><p>Recycled sterling silver · 18k gold plated</p><span class="product-price">$98.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="halo-hoops" data-item-name="Petite Halo Hoops" data-item-price="98.00" data-item-url="/" data-item-description="Light-catching petite hoops made with recycled sterling silver and 18k gold plating." data-item-image="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=900&q=85" alt="Fine gold chain bracelet with a delicate charm" loading="lazy"><span class="product-tag">Made for gifting</span></div>
+            <div class="product-info"><h3>Ever Chain Bracelet</h3><p>14k gold fill · Hand-finished</p><span class="product-price">$112.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="ever-chain-bracelet" data-item-name="Ever Chain Bracelet" data-item-price="112.00" data-item-url="/" data-item-description="A fine, hand-finished gold-fill chain bracelet with an easy adjustable fit." data-item-image="https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Dainty gold necklace with a round keepsake charm" loading="lazy"><span class="product-tag">Personal favorite</span></div>
+            <div class="product-info"><h3>Everyday Keepsake</h3><p>Gold vermeil · Minimal pendant</p><span class="product-price">$134.00</span>
+              <button class="add-button snipcart-add-item" type="button" data-item-id="everyday-keepsake" data-item-name="Everyday Keepsake Necklace" data-item-price="134.00" data-item-url="/" data-item-description="A minimal gold vermeil keepsake pendant designed for everyday layering." data-item-image="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85">Add to bag</button>
+            </div>
+          </article>
+        </div>
+        <p class="shipping-note">Prices in USD · Complimentary gift box with every order · Insured US shipping available</p>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image" role="img" aria-label="Thoughtfully styled fine gold jewelry"></div>
+      <div class="story-copy">
+        <div class="story-copy-inner">
+          <div class="eyebrow">A little more meaning</div>
+          <h2>Jewelry that feels like you.</h2>
+          <p>Aura began with a simple belief: the pieces we wear should mean something. Not saved for someday, but chosen for the everyday moments that become our most treasured memories.</p>
+          <p>We pair timeless silhouettes with thoughtful materials and a lighter touch, creating keepsakes that feel personal from the very first wear.</p>
+          <a class="text-link" href="#collections">A note from Aura <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter wrap" aria-labelledby="newsletter-title">
+      <div class="eyebrow">A note from Aura</div>
+      <h2 class="section-heading" id="newsletter-title">A little glow in your inbox</h2>
+      <p>Be first to discover new pieces, thoughtful stories, and a few lovely surprises.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Join us ↗</button>
+      </form>
+      <div class="form-message" id="form-message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#home">Aura Jewelries<small>Made to be treasured</small></a>
+          <p>Thoughtful jewelry for all the moments that make a life luminous.</p>
+        </div>
+        <div class="footer-links">
+          <div><h3>Explore</h3><a href="#collections">Collections</a><a href="#bestsellers">Bestsellers</a><a href="#story">Our story</a></div>
+          <div><h3>We're here</h3><a href="mailto:hello@aurajewelries.example">Contact us</a><a href="#story">Care guide</a><a href="#story">Shipping & returns</a></div>
+          <div><h3>Follow along</h3><a href="#home">Instagram ↗</a><a href="#home">Pinterest ↗</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Aura Jewelries. All rights reserved.</span><span>Secure checkout · USD pricing · <a href="#bestsellers">Made to be treasured</a></span></div>
+    </div>
+  </footer>
+
+  <!-- Snipcart creates its storefront modal here when its loader runs. -->
+  <div hidden id="snipcart" data-api-key="ZGQ3ZDFmMTktZDhiMC00ZDg5LWEwZWUtYTZhNTA1YjhkZWM4NjM5MzQxMDU4Mzg1NjU1MTgx"></div>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const siteNavigation = document.querySelector("#site-navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      siteNavigation.classList.toggle("is-open", !isOpen);
+    });
+
+    siteNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        siteNavigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+      }
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-message").textContent = "Thank you for joining us. Look out for a little glow in your inbox.";
+      event.currentTarget.reset();
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
